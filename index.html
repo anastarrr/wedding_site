@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Свадьба Максима и Анастасии</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Aboreto&family=Oranienbaum&family=Playfair+Display+SC:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <section class="hero">
+      <img src="images/couple.jpg" alt="Молодожены" />
+      <div class="hero-text fade-in">
+        <h1>MAKSIM &<br />ANASTASIA</h1>
+      </div>
+    </section>
+    <section class="intro fade-in">
+      <h2 class="greeting">ДОРОГИЕ РОДНЫЕ И БЛИЗКИЕ!</h2>
+      <p class="message">
+        Мы будем счастливы разделить с Вами особенный для нас день —<br />
+        день нашей свадьбы!
+      </p>
+      <p class="wedding-date">04.07.2026</p>
+    </section>
+    <section class="divider">
+      <img src="images/rings.jpg" alt="Кольца" />
+    </section>
+    <section class="card schedule fade-in">
+      <div class="card-header"><h2>Программа вечера</h2></div>
+      <ul>
+        <li><strong>16:00</strong> — Сбор гостей (автобус)</li>
+        <li><strong>17:00</strong> — Выездная регистрация</li>
+        <li><strong>17:30</strong> — Начало банкета</li>
+        <li><strong>24:00</strong> — Завершение торжества</li>
+      </ul>
+    </section>
+    <section class="card location fade-in">
+      <div class="card-header"><h2>Место проведения</h2></div>
+      <div class="card-image">
+        <img src="images/restaurant.jpg" alt="Ресторан" />
+      </div>
+      <div class="card-content">
+        <p>Ресторан «Арарат»<br />г. Ейск, ул. Портовая Аллея, 8/1</p>
+      </div>
+    </section>
+    <section class="card details fade-in">
+      <div class="card-header"><h2>Детали</h2></div>
+      <p>
+        Просим не дарить нам цветы — мы не успеем насладиться их красотой, так
+        как после свадьбы отправляемся в путешествие.
+      </p>
+      <br />
+      <p>Но можете пополнить наш домашний бар вашим любимым напитком!</p>
+      <br />
+      <p>
+        Если хотите подготовить сюрприз, свяжитесь с ведущим:<br />+7 929
+        847-95-10 — Милан
+      </p>
+    </section>
+    <section class="card group fade-in">
+      <div class="card-header"><h2>Группа праздника</h2></div>
+      <p>
+        Мы создали группу нашего праздника, где можно узнать дополнительную
+        информацию и поделиться фотографиями и видео со дня свадьбы.
+      </p>
+      <br />
+      <div class="btn-center">
+        <a
+          href="https://t.me/+EeLPjoczoXw1YTcy"
+          class="telegram-btn"
+          target="_blank"
+          >Ссылка на Telegram</a
+        >
+      </div>
+    </section>
+    <section class="footer-hero fade-in">
+      <img src="images/couple2.jpg" alt="Молодожены" />
+      <div class="footer-text">
+        <h2>МЫ БУДЕМ СЧАСТЛИВЫ <br>ВИДЕТЬ ВАС!</h2>
+      </div>
+    </section>
+    <script>
+      const faders = document.querySelectorAll(".fade-in");
+      const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
+      const appearOnScroll = new IntersectionObserver(function (
+        entries,
+        appearOnScroll,
+      ) {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("appear");
+          appearOnScroll.unobserve(entry.target);
+        });
+      }, appearOptions);
+      faders.forEach((fader) => appearOnScroll.observe(fader));
+    </script>
+  </body>
+</html>
